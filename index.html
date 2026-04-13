@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sneaker Special</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa, #dfe9f3);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 24px 16px 90px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #4b5563;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .shoe-wrap {
+      margin: 20px 0 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .shoe {
+      width: 150px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #111827;
+      margin: 12px 0 18px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 14px;
+      background: #111827;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:hover {
+      opacity: 0.95;
+    }
+
+    .bank-header {
+      margin-bottom: 18px;
+    }
+
+    .bank-logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      box-shadow: 0 8px 25px rgba(29, 78, 216, 0.25);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.83rem;
+      color: #6b7280;
+    }
+
+    .hacked-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #111827;
+      color: #fff;
+      padding: 14px 16px 18px;
+      box-shadow: 0 -8px 20px rgba(0,0,0,0.18);
+      transform: translateY(120%);
+      transition: transform 0.35s ease;
+      z-index: 1000;
+    }
+
+    .hacked-banner.show {
+      transform: translateY(0);
+    }
+
+    .hacked-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f87171;
+    }
+
+    .hacked-sub {
+      font-size: 0.83rem;
+      color: #d1d5db;
+      margin-bottom: 8px;
+    }
+
+    .cred-line {
+      font-size: 0.9rem;
+      margin: 4px 0;
+      color: #f9fafb;
+    }
+
+    .warning-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 0.85rem;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .back-link {
+      margin-top: 14px;
+      display: inline-block;
+      text-decoration: none;
+      color: #2563eb;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 400px) {
+      .card {
+        padding: 20px 16px;
+      }
+
+      .shoe {
+        width: 130px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <section id="page1" class="page active">
+    <div class="card">
+      <h1>Sneaker Special</h1>
+      <p>Fresh tekkie deal. Limited stock. Clean look, good price, quick checkout.</p>
+
+      <div class="shoe-wrap">
+        <img
+          class="shoe"
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+          alt="Sneaker"
+        />
+      </div>
+
+      <div class="price">R899</div>
+
+      <button class="btn" onclick="goToBanking()">Buy Now</button>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="page2" class="page">
+    <div class="card">
+      <div class="bank-header">
+        <div class="bank-logo">B</div>
+        <h1>Online Banking</h1>
+        <p>Demo awareness screen for phishing education.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" class="input" type="text" placeholder="Enter username" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" class="input" type="password" placeholder="Enter password" autocomplete="off" />
+      </div>
+
+      <button class="btn" onclick="showAwarenessBanner()">Login</button>
+
+      <div class="warning-box">
+        This page is a simulated awareness demo. It does not store or expose real credentials.
+      </div>
+
+      <span class="back-link" onclick="goBack()">← Back to sneaker special</span>
+    </div>
+  </section>
+
+  <!-- BOTTOM BANNER -->
+  <div id="hackedBanner" class="hacked-banner">
+    <div class="hacked-title">You’ve been hacked</div>
+    <div class="hacked-sub">Cybersecurity awareness demo only</div>
+    <div class="cred-line" id="maskedUser">Username: ****</div>
+    <div class="cred-line" id="maskedPass">Password: ********</div>
+  </div>
+
+  <script>
+    function goToBanking() {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+      document.getElementById("hackedBanner").classList.remove("show");
+    }
+
+    function goBack() {
+      document.getElementById("page2").classList.remove("active");
+      document.getElementById("page1").classList.add("active");
+      document.getElementById("hackedBanner").classList.remove("show");
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+    }
+
+    function maskUsername(value) {
+      if (!value) return "****";
+      if (value.length <= 2) return value[0] + "***";
+      return value.slice(0, 2) + "*".repeat(Math.max(3, value.length - 2));
+    }
+
+    function maskPassword(value) {
+      if (!value) return "********";
+      return "*".repeat(Math.max(8, value.length));
+    }
+
+    function showAwarenessBanner() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      document.getElementById("maskedUser").textContent =
+        "Username: " + maskUsername(username);
+
+      document.getElementById("maskedPass").textContent =
+        "Password: " + maskPassword(password);
+
+      document.getElementById("hackedBanner").classList.add("show");
+    }
+  </script>
+</body>
+</html>
